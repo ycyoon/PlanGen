@@ -1,0 +1,735 @@
+{
+  "axis": "lexical_refresh_within_k_fraction",
+  "axis_note": "Only the realized lexical refresh/nonlocal-nonrefreshed fraction is swept; confirm hyperparameters are identical across all five levels.",
+  "completed_utc_date": "2026-05-24",
+  "curve": [
+    {
+      "boundary_long_range_ci_high": null,
+      "boundary_long_range_ci_low": null,
+      "boundary_long_range_delta_nll": null,
+      "level": "refresh_100",
+      "plan_minus_param_long_range_ci_high": null,
+      "plan_minus_param_long_range_ci_low": null,
+      "plan_minus_param_long_range_mean": null,
+      "scramble_long_range_ci_high": null,
+      "scramble_long_range_ci_low": null,
+      "scramble_long_range_delta_nll": null,
+      "verdict": "average-only gain",
+      "x_realized_nonlocal_nonrefreshed_fraction": 0.0,
+      "x_realized_refresh_fraction": 1.0
+    },
+    {
+      "boundary_long_range_ci_high": 0.0016751538623463347,
+      "boundary_long_range_ci_low": -0.0010616714304141795,
+      "boundary_long_range_delta_nll": 0.00016391385685325942,
+      "level": "refresh_075",
+      "plan_minus_param_long_range_ci_high": 0.07127790659666049,
+      "plan_minus_param_long_range_ci_low": -0.07658966454592608,
+      "plan_minus_param_long_range_mean": -0.000949922474947762,
+      "scramble_long_range_ci_high": 0.003309628096493711,
+      "scramble_long_range_ci_low": -0.0014328154650600667,
+      "scramble_long_range_delta_nll": 0.0009384063157168221,
+      "verdict": "average-only gain",
+      "x_realized_nonlocal_nonrefreshed_fraction": 0.25072916666666667,
+      "x_realized_refresh_fraction": 0.7492708333333333
+    },
+    {
+      "boundary_long_range_ci_high": 0.0025088005287701165,
+      "boundary_long_range_ci_low": 0.00031843656717329695,
+      "boundary_long_range_delta_nll": 0.0013792406680971149,
+      "level": "refresh_050",
+      "plan_minus_param_long_range_ci_high": -0.0015091449715369798,
+      "plan_minus_param_long_range_ci_low": -0.1158052075740903,
+      "plan_minus_param_long_range_mean": -0.06099032025004538,
+      "scramble_long_range_ci_high": 0.003822823457939428,
+      "scramble_long_range_ci_low": 0.001857039817543793,
+      "scramble_long_range_delta_nll": 0.0026518588842345814,
+      "verdict": "average-only gain",
+      "x_realized_nonlocal_nonrefreshed_fraction": 0.49975,
+      "x_realized_refresh_fraction": 0.50025
+    },
+    {
+      "boundary_long_range_ci_high": 0.0006966211579063853,
+      "boundary_long_range_ci_low": -0.0002530350829614392,
+      "boundary_long_range_delta_nll": 0.00022179303747247304,
+      "level": "refresh_025",
+      "plan_minus_param_long_range_ci_high": -0.00020349838065390508,
+      "plan_minus_param_long_range_ci_low": -0.045368458827336866,
+      "plan_minus_param_long_range_mean": -0.01965285991177419,
+      "scramble_long_range_ci_high": 0.0012413053801565432,
+      "scramble_long_range_ci_low": -0.0011563044605833461,
+      "scramble_long_range_delta_nll": 0.00022206089713359134,
+      "verdict": "average-only gain",
+      "x_realized_nonlocal_nonrefreshed_fraction": 0.7464375,
+      "x_realized_refresh_fraction": 0.2535625
+    },
+    {
+      "boundary_long_range_ci_high": 0.0010516022190903307,
+      "boundary_long_range_ci_low": -0.001998558622418134,
+      "boundary_long_range_delta_nll": -0.00047347820166390166,
+      "level": "refresh_000",
+      "plan_minus_param_long_range_ci_high": 0.11455172177517055,
+      "plan_minus_param_long_range_ci_low": -0.0713623282403657,
+      "plan_minus_param_long_range_mean": 0.02636861512155244,
+      "scramble_long_range_ci_high": 0.0011854411616469384,
+      "scramble_long_range_ci_low": -0.000251563390095999,
+      "scramble_long_range_delta_nll": 0.0004912480441007005,
+      "verdict": "mixed",
+      "x_realized_nonlocal_nonrefreshed_fraction": 0.9927291666666667,
+      "x_realized_refresh_fraction": 0.007270833333333333
+    }
+  ],
+  "data_root_note": "refresh_100/075/050/025 use artifacts/longrange_sweep_medium_v2/scaling; refresh_000 uses artifacts/longrange_sweep_refresh000_gpu_bestconfirm/scaling because medium_v2 did not contain generated refresh_000 splits. Gate statistics confirm the same recipe and matched non-target properties.",
+  "hparam_equivalence": {
+    "dropouts": [
+      "0.08"
+    ],
+    "local_window_k": [
+      "512"
+    ],
+    "lrs": [
+      "8e-5"
+    ],
+    "max_steps": [
+      "480"
+    ],
+    "parallel_trial_workers": [
+      "8"
+    ],
+    "plan_block_sizes": [
+      "16"
+    ],
+    "plan_dims": [
+      "256"
+    ],
+    "plan_encoder_modes": [
+      "prev_block"
+    ],
+    "seeds": [
+      "71,72,73,74,75"
+    ],
+    "seq_len": [
+      "2048"
+    ],
+    "train_batch_size": [
+      "256"
+    ],
+    "warmup_steps": [
+      "200"
+    ],
+    "weight_decays": [
+      "0.03"
+    ]
+  },
+  "levels": [
+    {
+      "ci": {
+        "long_range_plan_minus_local": {
+          "ci_high": null,
+          "ci_low": null,
+          "mean_diff": null,
+          "n": 0
+        },
+        "long_range_plan_minus_param": {
+          "ci_high": null,
+          "ci_low": null,
+          "mean_diff": null,
+          "n": 0
+        },
+        "overall_local_minus_plan": {
+          "ci_high": 0.05709736073017106,
+          "ci_low": 0.03488183581829061,
+          "mean_diff": 0.045126959681510835,
+          "n": 5
+        },
+        "overall_param_minus_plan": {
+          "ci_high": 0.01621173769235611,
+          "ci_low": 0.0013376435041426936,
+          "mean_diff": 0.009066621124744411,
+          "n": 5
+        }
+      },
+      "command": "scripts/run_naturalistic_planget.py --force --scaling-root artifacts/longrange_sweep_medium_v2/scaling --scale refresh_100 --allow-failed-forced-scale --out-dir artifacts/longrange_sweep_bs256_prevblock_all/refresh_100/confirm --report-path artifacts/longrange_sweep_bs256_prevblock_all/refresh_100/confirm.md --tuple-cap 0.005 --seeds 71,72,73,74,75 --max-steps 480 --train-batch-size 256 --seq-len 2048 --local-window-k 512 --num-workers 8 --prefetch-factor 4 --log-every 60 --max-docs-train 0 --max-docs-val 0 --max-docs-test 0 --lrs 8e-5 --weight-decays 0.03 --warmup-steps 200 --dropouts 0.08 --plan-block-sizes 16 --plan-dims 256 --plan-encoder-modes prev_block --bootstrap-iters 2000 --gpu-min-free-mb 1024 --gpu-min-free-ratio 0.05 --parallel-trial-workers 8",
+      "gates": {
+        "avg_blocks_per_doc": 232.0955,
+        "avg_contradictions_per_doc": 0.724375,
+        "avg_edges_per_doc": 6.0,
+        "avg_tokens_per_doc": 14822.354875,
+        "gate_a_pass": false,
+        "gate_b_pass": false,
+        "gate_c_pass": true,
+        "gate_d_pass": true,
+        "global_ttr": 0.01414056419728517,
+        "local_edge_accuracy": 0.0,
+        "local_edge_nll": 1.0,
+        "mean_document_ttr": 0.1402399357091547,
+        "overall_pass": false,
+        "template_entropy": 4.666147207698868,
+        "top_template_share": 0.05910632367130677,
+        "top_tuple_doc_share": 0.0005,
+        "top_verb_share": 0.06108349367745722
+      },
+      "interventions": {
+        "boundary": {
+          "long_range_ci_high": null,
+          "long_range_ci_low": null,
+          "long_range_delta_nll": null,
+          "overall_ci_high": 0.0013389514088631316,
+          "overall_ci_low": 0.0008227811455725487,
+          "overall_delta_nll": 0.0010584074854850024
+        },
+        "dropout": {
+          "long_range_ci_high": null,
+          "long_range_ci_low": null,
+          "long_range_delta_nll": null,
+          "overall_ci_high": 0.34691393011808397,
+          "overall_ci_low": 0.30818041443824756,
+          "overall_delta_nll": 0.32374990397691716
+        },
+        "scramble": {
+          "long_range_ci_high": null,
+          "long_range_ci_low": null,
+          "long_range_delta_nll": null,
+          "overall_ci_high": 0.0021335399150846255,
+          "overall_ci_low": 0.001176726400852246,
+          "overall_delta_nll": 0.0016660726070403698
+        },
+        "swap": {
+          "long_range_ci_high": null,
+          "long_range_ci_low": null,
+          "long_range_delta_nll": null,
+          "overall_ci_high": 2.595126628790467e-06,
+          "overall_ci_low": -6.6965818406039546e-06,
+          "overall_delta_nll": -2.2700428963240427e-06
+        }
+      },
+      "level": "refresh_100",
+      "mean_dependency_distance_tokens": 2342.607104166667,
+      "n_docs": 8000,
+      "nll": {
+        "local_window_long_range": null,
+        "local_window_test": 2.8139255542159076,
+        "long_range_edges": 0,
+        "param_matched_local_long_range": null,
+        "param_matched_local_test": 2.7778652156591415,
+        "plangen_long_range": null,
+        "plangen_test": 2.768798594534397
+      },
+      "realized_nonlocal_nonrefreshed_fraction": 0.0,
+      "realized_refresh_fraction": 1.0,
+      "requested_refresh_level": 1.0,
+      "splits": {
+        "test": 800,
+        "train": 6400,
+        "val": 800
+      },
+      "status": "ok",
+      "verdict": "average-only gain"
+    },
+    {
+      "ci": {
+        "long_range_plan_minus_local": {
+          "ci_high": 0.10904753912578932,
+          "ci_low": -0.01654288660396217,
+          "mean_diff": 0.04634598656134177,
+          "n": 5
+        },
+        "long_range_plan_minus_param": {
+          "ci_high": 0.07127790659666049,
+          "ci_low": -0.07658966454592608,
+          "mean_diff": -0.000949922474947762,
+          "n": 5
+        },
+        "overall_local_minus_plan": {
+          "ci_high": 0.04048364424705504,
+          "ci_low": 0.015233496427536065,
+          "mean_diff": 0.0276175295114518,
+          "n": 5
+        },
+        "overall_param_minus_plan": {
+          "ci_high": 0.016108338177204206,
+          "ci_low": -0.012143428146839242,
+          "mean_diff": 0.002634082198143073,
+          "n": 5
+        }
+      },
+      "command": "scripts/run_naturalistic_planget.py --force --scaling-root artifacts/longrange_sweep_medium_v2/scaling --scale refresh_075 --allow-failed-forced-scale --out-dir artifacts/longrange_sweep_bs256_prevblock_all/refresh_075/confirm --report-path artifacts/longrange_sweep_bs256_prevblock_all/refresh_075/confirm.md --tuple-cap 0.005 --seeds 71,72,73,74,75 --max-steps 480 --train-batch-size 256 --seq-len 2048 --local-window-k 512 --num-workers 8 --prefetch-factor 4 --log-every 60 --max-docs-train 0 --max-docs-val 0 --max-docs-test 0 --lrs 8e-5 --weight-decays 0.03 --warmup-steps 200 --dropouts 0.08 --plan-block-sizes 16 --plan-dims 256 --plan-encoder-modes prev_block --bootstrap-iters 2000 --gpu-min-free-mb 1024 --gpu-min-free-ratio 0.05 --parallel-trial-workers 8",
+      "gates": {
+        "avg_blocks_per_doc": 231.7505,
+        "avg_contradictions_per_doc": 0.72425,
+        "avg_edges_per_doc": 6.0,
+        "avg_tokens_per_doc": 14800.57725,
+        "gate_a_pass": false,
+        "gate_b_pass": true,
+        "gate_c_pass": true,
+        "gate_d_pass": true,
+        "global_ttr": 0.01414424377179834,
+        "local_edge_accuracy": 0.11970074812967581,
+        "local_edge_nll": 3.7340768181925132,
+        "mean_document_ttr": 0.14125154959724504,
+        "overall_pass": false,
+        "template_entropy": 4.66615669905928,
+        "top_template_share": 0.05908641540607522,
+        "top_tuple_doc_share": 0.0005,
+        "top_verb_share": 0.061087336303679525
+      },
+      "interventions": {
+        "boundary": {
+          "long_range_ci_high": 0.0016751538623463347,
+          "long_range_ci_low": -0.0010616714304141795,
+          "long_range_delta_nll": 0.00016391385685325942,
+          "overall_ci_high": 0.0009828026697039586,
+          "overall_ci_low": 0.00048342406749748437,
+          "overall_delta_nll": 0.0007417467832566693
+        },
+        "dropout": {
+          "long_range_ci_high": 0.478486190058968,
+          "long_range_ci_low": 0.38177256909283724,
+          "long_range_delta_nll": 0.42885661992159746,
+          "overall_ci_high": 0.3558453705310821,
+          "overall_ci_low": 0.2911081512570384,
+          "overall_delta_nll": 0.3170108106136323
+        },
+        "scramble": {
+          "long_range_ci_high": 0.003309628096493711,
+          "long_range_ci_low": -0.0014328154650600667,
+          "long_range_delta_nll": 0.0009384063157168221,
+          "overall_ci_high": 0.0014274414181710605,
+          "overall_ci_low": 0.000779825448989957,
+          "overall_delta_nll": 0.0011402503252030626
+        },
+        "swap": {
+          "long_range_ci_high": 0.0013155861334366748,
+          "long_range_ci_low": -0.0004961143840441551,
+          "long_range_delta_nll": 0.00038007281043315186,
+          "overall_ci_high": 1.8820762634597088e-06,
+          "overall_ci_low": -7.865905761761382e-06,
+          "overall_delta_nll": -3.1422376633116756e-06
+        }
+      },
+      "level": "refresh_075",
+      "mean_dependency_distance_tokens": 2339.0628333333334,
+      "n_docs": 8000,
+      "nll": {
+        "local_window_long_range": 3.8830750248648904,
+        "local_window_test": 2.80662555629015,
+        "long_range_edges": 220,
+        "param_matched_local_long_range": 3.9303709339011794,
+        "param_matched_local_test": 2.7816421089768406,
+        "plangen_long_range": 3.929421011426232,
+        "plangen_test": 2.7790080267786976
+      },
+      "realized_nonlocal_nonrefreshed_fraction": 0.25072916666666667,
+      "realized_refresh_fraction": 0.7492708333333333,
+      "requested_refresh_level": 0.75,
+      "splits": {
+        "test": 800,
+        "train": 6400,
+        "val": 800
+      },
+      "status": "ok",
+      "verdict": "average-only gain"
+    },
+    {
+      "ci": {
+        "long_range_plan_minus_local": {
+          "ci_high": -0.0021485544914423118,
+          "ci_low": -0.1406720302825751,
+          "mean_diff": -0.07149830917979401,
+          "n": 5
+        },
+        "long_range_plan_minus_param": {
+          "ci_high": -0.0015091449715369798,
+          "ci_low": -0.1158052075740903,
+          "mean_diff": -0.06099032025004538,
+          "n": 5
+        },
+        "overall_local_minus_plan": {
+          "ci_high": 0.03474130654335035,
+          "ci_low": 0.011404249429702773,
+          "mean_diff": 0.022616119503974998,
+          "n": 5
+        },
+        "overall_param_minus_plan": {
+          "ci_high": 0.0056506771445276275,
+          "ci_low": -0.013818938910961264,
+          "mean_diff": -0.0032365369200705986,
+          "n": 5
+        }
+      },
+      "command": "scripts/run_naturalistic_planget.py --force --scaling-root artifacts/longrange_sweep_medium_v2/scaling --scale refresh_050 --allow-failed-forced-scale --out-dir artifacts/longrange_sweep_bs256_prevblock_all/refresh_050/confirm --report-path artifacts/longrange_sweep_bs256_prevblock_all/refresh_050/confirm.md --tuple-cap 0.005 --seeds 71,72,73,74,75 --max-steps 480 --train-batch-size 256 --seq-len 2048 --local-window-k 512 --num-workers 8 --prefetch-factor 4 --log-every 60 --max-docs-train 0 --max-docs-val 0 --max-docs-test 0 --lrs 8e-5 --weight-decays 0.03 --warmup-steps 200 --dropouts 0.08 --plan-block-sizes 16 --plan-dims 256 --plan-encoder-modes prev_block --bootstrap-iters 2000 --gpu-min-free-mb 1024 --gpu-min-free-ratio 0.05 --parallel-trial-workers 8",
+      "gates": {
+        "avg_blocks_per_doc": 231.39225,
+        "avg_contradictions_per_doc": 0.724,
+        "avg_edges_per_doc": 6.0,
+        "avg_tokens_per_doc": 14777.71775,
+        "gate_a_pass": true,
+        "gate_b_pass": true,
+        "gate_c_pass": true,
+        "gate_d_pass": true,
+        "global_ttr": 0.014148205496765182,
+        "local_edge_accuracy": 0.1144155307724081,
+        "local_edge_nll": 3.7438590401617033,
+        "mean_document_ttr": 0.1417120021680461,
+        "overall_pass": true,
+        "template_entropy": 4.666201190862946,
+        "top_template_share": 0.059086440626315594,
+        "top_tuple_doc_share": 0.0005,
+        "top_verb_share": 0.061080781528814104
+      },
+      "interventions": {
+        "boundary": {
+          "long_range_ci_high": 0.0025088005287701165,
+          "long_range_ci_low": 0.00031843656717329695,
+          "long_range_delta_nll": 0.0013792406680971149,
+          "overall_ci_high": 0.0011972490549089442,
+          "overall_ci_low": 0.0005203165411948873,
+          "overall_delta_nll": 0.0008464223146439131
+        },
+        "dropout": {
+          "long_range_ci_high": 0.5327392359112582,
+          "long_range_ci_low": 0.4318053564359974,
+          "long_range_delta_nll": 0.48227229617362777,
+          "overall_ci_high": 0.3717528011858463,
+          "overall_ci_low": 0.3445883486270905,
+          "overall_delta_nll": 0.3580753272771836
+        },
+        "scramble": {
+          "long_range_ci_high": 0.003822823457939428,
+          "long_range_ci_low": 0.001857039817543793,
+          "long_range_delta_nll": 0.0026518588842345814,
+          "overall_ci_high": 0.0018802556395530524,
+          "overall_ci_low": 0.0010112095475196092,
+          "overall_delta_nll": 0.001433409273624342
+        },
+        "swap": {
+          "long_range_ci_high": 0.0010619224503984448,
+          "long_range_ci_low": -0.0005351263423297503,
+          "long_range_delta_nll": 0.0002937876900961811,
+          "overall_ci_high": 3.311991691656857e-06,
+          "overall_ci_low": -5.696535110555345e-06,
+          "overall_delta_nll": -1.192271709449244e-06
+        }
+      },
+      "level": "refresh_050",
+      "mean_dependency_distance_tokens": 2335.3423958333333,
+      "n_docs": 8000,
+      "nll": {
+        "local_window_long_range": 3.827751651475596,
+        "local_window_test": 2.800735838353634,
+        "long_range_edges": 430,
+        "param_matched_local_long_range": 3.8172436625458475,
+        "param_matched_local_test": 2.7748831819295883,
+        "plangen_long_range": 3.756253342295802,
+        "plangen_test": 2.7781197188496587
+      },
+      "realized_nonlocal_nonrefreshed_fraction": 0.49975,
+      "realized_refresh_fraction": 0.50025,
+      "requested_refresh_level": 0.5,
+      "splits": {
+        "test": 800,
+        "train": 6400,
+        "val": 800
+      },
+      "status": "ok",
+      "verdict": "average-only gain"
+    },
+    {
+      "ci": {
+        "long_range_plan_minus_local": {
+          "ci_high": 0.034073600624546965,
+          "ci_low": -0.02034867640697584,
+          "mean_diff": 0.004118021148623985,
+          "n": 5
+        },
+        "long_range_plan_minus_param": {
+          "ci_high": -0.00020349838065390508,
+          "ci_low": -0.045368458827336866,
+          "mean_diff": -0.01965285991177419,
+          "n": 5
+        },
+        "overall_local_minus_plan": {
+          "ci_high": 0.04715797752141952,
+          "ci_low": 0.024746589720249013,
+          "mean_diff": 0.03595228362083427,
+          "n": 5
+        },
+        "overall_param_minus_plan": {
+          "ci_high": 0.021711536884307846,
+          "ci_low": -0.012153360068798146,
+          "mean_diff": 0.005256121873855513,
+          "n": 5
+        }
+      },
+      "command": "scripts/run_naturalistic_planget.py --force --scaling-root artifacts/longrange_sweep_medium_v2/scaling --scale refresh_025 --allow-failed-forced-scale --out-dir artifacts/longrange_sweep_bs256_prevblock_all/refresh_025/confirm --report-path artifacts/longrange_sweep_bs256_prevblock_all/refresh_025/confirm.md --tuple-cap 0.005 --seeds 71,72,73,74,75 --max-steps 480 --train-batch-size 256 --seq-len 2048 --local-window-k 512 --num-workers 8 --prefetch-factor 4 --log-every 60 --max-docs-train 0 --max-docs-val 0 --max-docs-test 0 --lrs 8e-5 --weight-decays 0.03 --warmup-steps 200 --dropouts 0.08 --plan-block-sizes 16 --plan-dims 256 --plan-encoder-modes prev_block --bootstrap-iters 2000 --gpu-min-free-mb 1024 --gpu-min-free-ratio 0.05 --parallel-trial-workers 8",
+      "gates": {
+        "avg_blocks_per_doc": 231.06575,
+        "avg_contradictions_per_doc": 0.723,
+        "avg_edges_per_doc": 6.0,
+        "avg_tokens_per_doc": 14756.630625,
+        "gate_a_pass": true,
+        "gate_b_pass": true,
+        "gate_c_pass": true,
+        "gate_d_pass": true,
+        "global_ttr": 0.01415055635553931,
+        "local_edge_accuracy": 0.1133761519128735,
+        "local_edge_nll": 3.683897186165893,
+        "mean_document_ttr": 0.1416203738545231,
+        "overall_pass": true,
+        "template_entropy": 4.666156284594015,
+        "top_template_share": 0.05909447463614765,
+        "top_tuple_doc_share": 0.0005,
+        "top_verb_share": 0.06106286081906987
+      },
+      "interventions": {
+        "boundary": {
+          "long_range_ci_high": 0.0006966211579063853,
+          "long_range_ci_low": -0.0002530350829614392,
+          "long_range_delta_nll": 0.00022179303747247304,
+          "overall_ci_high": 0.0013277292251586026,
+          "overall_ci_low": 0.0007840273976326805,
+          "overall_delta_nll": 0.0009866213202476715
+        },
+        "dropout": {
+          "long_range_ci_high": 0.5307075493263479,
+          "long_range_ci_low": 0.38792325402751127,
+          "long_range_delta_nll": 0.4624602294329443,
+          "overall_ci_high": 0.38744789665937435,
+          "overall_ci_low": 0.2971907642468812,
+          "overall_delta_nll": 0.3401293382048607
+        },
+        "scramble": {
+          "long_range_ci_high": 0.0012413053801565432,
+          "long_range_ci_low": -0.0011563044605833461,
+          "long_range_delta_nll": 0.00022206089713359134,
+          "overall_ci_high": 0.0017906920313834895,
+          "overall_ci_low": 0.0009653931856154152,
+          "overall_delta_nll": 0.0013396546244621276
+        },
+        "swap": {
+          "long_range_ci_high": 0.0001514790636122143,
+          "long_range_ci_low": -0.0004930219867013364,
+          "long_range_delta_nll": -0.00017077146154456102,
+          "overall_ci_high": -2.539958059808468e-06,
+          "overall_ci_low": -1.0203659534546716e-05,
+          "overall_delta_nll": -6.075561046614552e-06
+        }
+      },
+      "level": "refresh_025",
+      "mean_dependency_distance_tokens": 2331.785229166667,
+      "n_docs": 8000,
+      "nll": {
+        "local_window_long_range": 3.719750001394387,
+        "local_window_test": 2.807236901044846,
+        "long_range_edges": 660,
+        "param_matched_local_long_range": 3.743520882454786,
+        "param_matched_local_test": 2.7765407392978667,
+        "plangen_long_range": 3.7238680225430114,
+        "plangen_test": 2.771284617424011
+      },
+      "realized_nonlocal_nonrefreshed_fraction": 0.7464375,
+      "realized_refresh_fraction": 0.2535625,
+      "requested_refresh_level": 0.25,
+      "splits": {
+        "test": 800,
+        "train": 6400,
+        "val": 800
+      },
+      "status": "ok",
+      "verdict": "average-only gain"
+    },
+    {
+      "ci": {
+        "long_range_plan_minus_local": {
+          "ci_high": 0.091280264854431,
+          "ci_low": 0.04334295749664321,
+          "mean_diff": 0.06694757981733845,
+          "n": 5
+        },
+        "long_range_plan_minus_param": {
+          "ci_high": 0.11455172177517055,
+          "ci_low": -0.0713623282403657,
+          "mean_diff": 0.02636861512155244,
+          "n": 5
+        },
+        "overall_local_minus_plan": {
+          "ci_high": 0.046499192178249424,
+          "ci_low": 0.025621338367462165,
+          "mean_diff": 0.03639246571064003,
+          "n": 5
+        },
+        "overall_param_minus_plan": {
+          "ci_high": 0.023540668308735045,
+          "ci_low": 0.011100450932979556,
+          "mean_diff": 0.017054231286048972,
+          "n": 5
+        }
+      },
+      "command": "scripts/run_naturalistic_planget.py --force --scaling-root artifacts/longrange_sweep_refresh000_gpu_bestconfirm/scaling --scale refresh_000 --allow-failed-forced-scale --out-dir artifacts/longrange_sweep_bs256_prevblock_all/refresh_000/confirm --report-path artifacts/longrange_sweep_bs256_prevblock_all/refresh_000/confirm.md --tuple-cap 0.005 --seeds 71,72,73,74,75 --max-steps 480 --train-batch-size 256 --seq-len 2048 --local-window-k 512 --num-workers 8 --prefetch-factor 4 --log-every 60 --max-docs-train 0 --max-docs-val 0 --max-docs-test 0 --lrs 8e-5 --weight-decays 0.03 --warmup-steps 200 --dropouts 0.08 --plan-block-sizes 16 --plan-dims 256 --plan-encoder-modes prev_block --bootstrap-iters 2000 --gpu-min-free-mb 1024 --gpu-min-free-ratio 0.05 --parallel-trial-workers 8",
+      "gates": {
+        "avg_blocks_per_doc": 230.751,
+        "avg_contradictions_per_doc": 0.724375,
+        "avg_edges_per_doc": 6.0,
+        "avg_tokens_per_doc": 14737.012875,
+        "gate_a_pass": true,
+        "gate_b_pass": true,
+        "gate_c_pass": true,
+        "gate_d_pass": true,
+        "global_ttr": 0.014150558287069376,
+        "local_edge_accuracy": 0.1217719924417384,
+        "local_edge_nll": 3.6620385142204253,
+        "mean_document_ttr": 0.1410621832223703,
+        "overall_pass": true,
+        "template_entropy": 4.666147207698868,
+        "top_template_share": 0.05910632367130677,
+        "top_tuple_doc_share": 0.0005,
+        "top_verb_share": 0.06108349367745722
+      },
+      "interventions": {
+        "boundary": {
+          "long_range_ci_high": 0.0010516022190903307,
+          "long_range_ci_low": -0.001998558622418134,
+          "long_range_delta_nll": -0.00047347820166390166,
+          "overall_ci_high": 0.0014178378582003325,
+          "overall_ci_low": 0.0009783311486243561,
+          "overall_delta_nll": 0.0011914754509926516
+        },
+        "dropout": {
+          "long_range_ci_high": 0.5793368767247059,
+          "long_range_ci_low": 0.4462307057236178,
+          "long_range_delta_nll": 0.5099728113232238,
+          "overall_ci_high": 0.41641087687015543,
+          "overall_ci_low": 0.31258952838182463,
+          "overall_delta_nll": 0.3690778876543046
+        },
+        "scramble": {
+          "long_range_ci_high": 0.0011854411616469384,
+          "long_range_ci_low": -0.000251563390095999,
+          "long_range_delta_nll": 0.0004912480441007005,
+          "overall_ci_high": 0.0018269155621526423,
+          "overall_ci_low": 0.0014751952290537496,
+          "overall_delta_nll": 0.0016703662276268184
+        },
+        "swap": {
+          "long_range_ci_high": 0.00046645251187404924,
+          "long_range_ci_low": 8.311127171278798e-06,
+          "long_range_delta_nll": 0.00023738181952266403,
+          "overall_ci_high": 2.003908157366396e-06,
+          "overall_ci_low": -3.7133693695068358e-06,
+          "overall_delta_nll": -1.0469555855152635e-06
+        }
+      },
+      "level": "refresh_000",
+      "mean_dependency_distance_tokens": 2328.3834375,
+      "n_docs": 8000,
+      "nll": {
+        "local_window_long_range": 3.826109289111513,
+        "local_window_test": 2.801992619872093,
+        "long_range_edges": 825,
+        "param_matched_local_long_range": 3.866688253807299,
+        "param_matched_local_test": 2.782654385447502,
+        "plangen_long_range": 3.893056868928851,
+        "plangen_test": 2.765600154161453
+      },
+      "realized_nonlocal_nonrefreshed_fraction": 0.9927291666666667,
+      "realized_refresh_fraction": 0.007270833333333333,
+      "requested_refresh_level": 0.0,
+      "splits": {
+        "test": 800,
+        "train": 6400,
+        "val": 800
+      },
+      "status": "ok",
+      "verdict": "mixed"
+    }
+  ],
+  "per_level_hparams": [
+    {
+      "dropouts": "0.08",
+      "level": "refresh_100",
+      "local_window_k": "512",
+      "lrs": "8e-5",
+      "max_steps": "480",
+      "parallel_trial_workers": "8",
+      "plan_block_sizes": "16",
+      "plan_dims": "256",
+      "plan_encoder_modes": "prev_block",
+      "scale_root": "artifacts/longrange_sweep_medium_v2/scaling",
+      "seeds": "71,72,73,74,75",
+      "seq_len": "2048",
+      "train_batch_size": "256",
+      "warmup_steps": "200",
+      "weight_decays": "0.03"
+    },
+    {
+      "dropouts": "0.08",
+      "level": "refresh_075",
+      "local_window_k": "512",
+      "lrs": "8e-5",
+      "max_steps": "480",
+      "parallel_trial_workers": "8",
+      "plan_block_sizes": "16",
+      "plan_dims": "256",
+      "plan_encoder_modes": "prev_block",
+      "scale_root": "artifacts/longrange_sweep_medium_v2/scaling",
+      "seeds": "71,72,73,74,75",
+      "seq_len": "2048",
+      "train_batch_size": "256",
+      "warmup_steps": "200",
+      "weight_decays": "0.03"
+    },
+    {
+      "dropouts": "0.08",
+      "level": "refresh_050",
+      "local_window_k": "512",
+      "lrs": "8e-5",
+      "max_steps": "480",
+      "parallel_trial_workers": "8",
+      "plan_block_sizes": "16",
+      "plan_dims": "256",
+      "plan_encoder_modes": "prev_block",
+      "scale_root": "artifacts/longrange_sweep_medium_v2/scaling",
+      "seeds": "71,72,73,74,75",
+      "seq_len": "2048",
+      "train_batch_size": "256",
+      "warmup_steps": "200",
+      "weight_decays": "0.03"
+    },
+    {
+      "dropouts": "0.08",
+      "level": "refresh_025",
+      "local_window_k": "512",
+      "lrs": "8e-5",
+      "max_steps": "480",
+      "parallel_trial_workers": "8",
+      "plan_block_sizes": "16",
+      "plan_dims": "256",
+      "plan_encoder_modes": "prev_block",
+      "scale_root": "artifacts/longrange_sweep_medium_v2/scaling",
+      "seeds": "71,72,73,74,75",
+      "seq_len": "2048",
+      "train_batch_size": "256",
+      "warmup_steps": "200",
+      "weight_decays": "0.03"
+    },
+    {
+      "dropouts": "0.08",
+      "level": "refresh_000",
+      "local_window_k": "512",
+      "lrs": "8e-5",
+      "max_steps": "480",
+      "parallel_trial_workers": "8",
+      "plan_block_sizes": "16",
+      "plan_dims": "256",
+      "plan_encoder_modes": "prev_block",
+      "scale_root": "artifacts/longrange_sweep_refresh000_gpu_bestconfirm/scaling",
+      "seeds": "71,72,73,74,75",
+      "seq_len": "2048",
+      "train_batch_size": "256",
+      "warmup_steps": "200",
+      "weight_decays": "0.03"
+    }
+  ],
+  "run_id": "longrange_sweep_bs256_prevblock_all",
+  "verdict": "flat/noisy/non-monotonic: the symmetric batch-256 rerun does not support the strong pre-registered isolated-axis claim. PlanGen keeps overall NLL gains, but long-range plan-minus-param is confirmed only at intermediate refresh_050/025 and collapses/crosses zero at refresh_000; scramble/boundary long-range deltas remain tiny."
+}

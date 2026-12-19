@@ -1,0 +1,13 @@
+{
+  "levels": [
+    0.75,
+    0.5,
+    0.25,
+    0.0
+  ],
+  "num_docs": 800,
+  "plan_access": "previous_block",
+  "seed_default": 71,
+  "source": "harder",
+  "x_axis": "nonlocal_nonrefreshed_fraction"
+}

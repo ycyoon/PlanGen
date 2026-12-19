@@ -1,0 +1,43 @@
+{
+  "block_size": 32,
+  "blocks_per_doc": 32,
+  "changes": [
+    "swap",
+    "scramble",
+    "dropout",
+    "boundary_shift"
+  ],
+  "mode": "diagnostic",
+  "paper_hparams": {
+    "batch_size": 1,
+    "dropout": null,
+    "local_window_k": null,
+    "lr": 2e-4,
+    "max_steps": 4000,
+    "plan_block_size": 32,
+    "plan_dim": 256,
+    "plan_encoder_mode": "block_hidden",
+    "seq_len": 2048,
+    "warmup_steps": 4000,
+    "weight_decay": 0.1,
+    "train_docs": 44000,
+    "val_docs": 5500,
+    "test_docs": 5500,
+    "seeds": 1,
+    "hidden_dim": 1024,
+    "n_layers": 24,
+    "n_heads": 16,
+    "vocab_size": 256,
+    "optimizer": "AdamW",
+    "bf16": true
+  },
+  "models": [
+    "local_window",
+    "plangen"
+  ],
+  "num_docs": 55000,
+  "original_project_source": "data/synthetic_generator.py generate_narrative_hmm, release-clean reimplementation",
+  "plan_access": "block_hidden",
+  "seed_default": 71,
+  "source": "easy_templated_narrative_hmm"
+}

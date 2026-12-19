@@ -1,0 +1,37 @@
+{
+  "local_window": 512,
+  "mode": "harder",
+  "paper_hparams": {
+    "batch_size": 256,
+    "dropout": 0.08,
+    "local_window_k": 512,
+    "lr": 8e-5,
+    "max_steps": 480,
+    "plan_block_size": 16,
+    "plan_dim": 256,
+    "plan_encoder_mode": "prev_block",
+    "seq_len": 2048,
+    "warmup_steps": 200,
+    "weight_decay": 0.03,
+    "train_docs": 6400,
+    "val_docs": 800,
+    "test_docs": 800,
+    "seeds": 5,
+    "hidden_dim": 1024,
+    "n_layers": 24,
+    "n_heads": 16,
+    "vocab_size": 256,
+    "optimizer": "AdamW",
+    "bf16": true
+  },
+  "models": [
+    "local_window",
+    "equal_param_local",
+    "plangen"
+  ],
+  "num_docs": 8000,
+  "plan_access": "previous_block",
+  "refresh_rate": 0.0,
+  "seed_default": 71,
+  "source": "harder"
+}

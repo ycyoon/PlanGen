@@ -1,0 +1,12 @@
+data/
+runs/
+checkpoints/
+/.venv/
+__pycache__/
+*.pyc
+*.pt
+*.pth
+[w]andb/
+DENYLIST_GREP_REPORT.md
+*_GREP_REPORT.md
+/REPRODUCTION_NOTES.md

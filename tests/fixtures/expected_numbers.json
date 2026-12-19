@@ -1,0 +1,56 @@
+{
+  "easy_block_hidden": {
+    "local_nll": 0.1396462592529133,
+    "plangen_nll": 0.03294400888989912,
+    "relative_reduction_pct": 76.4089571277135,
+    "interventions_mean_delta_nll": {
+      "swap": 0.07972651624004357,
+      "scramble": 0.1958239451002252,
+      "dropout": 0.06249587035078245,
+      "boundary_shift": 0.20824223701007818
+    }
+  },
+  "easy_previous_block": {
+    "local_nll": 0.12467417639833772,
+    "plangen_nll": 0.12128159635817552,
+    "advantage": 0.003392580040162199,
+    "selected_model": "plan_prev_d512_r16",
+    "seed_wins": 8,
+    "gold_at_1_local": 0.5833333333333334,
+    "gold_at_1_plangen": 1.0
+  },
+  "hard_most_longrange": {
+    "overall_baseline_minus_plangen": 0.017054231286048972,
+    "longrange_vs_param": -0.02636861512155244,
+    "longrange_vs_local": -0.06694757981733845,
+    "dropout_longrange_delta": 0.5099728113232238,
+    "scramble_longrange_delta": 0.0004912480441007005,
+    "boundary_longrange_delta": -0.00047347820166390166
+  },
+  "refresh_sweep": {
+    "refresh_075": {
+      "x_nonlocal": 0.25072916666666667,
+      "param_minus_plangen_longrange": 0.000949922474947762,
+      "scramble_longrange_delta": 0.0009384063157168221,
+      "boundary_longrange_delta": 0.00016391385685325942
+    },
+    "refresh_050": {
+      "x_nonlocal": 0.49975,
+      "param_minus_plangen_longrange": 0.06099032025004538,
+      "scramble_longrange_delta": 0.0026518588842345814,
+      "boundary_longrange_delta": 0.0013792406680971149
+    },
+    "refresh_025": {
+      "x_nonlocal": 0.7464375,
+      "param_minus_plangen_longrange": 0.01965285991177419,
+      "scramble_longrange_delta": 0.00022206089713359134,
+      "boundary_longrange_delta": 0.00022179303747247304
+    },
+    "refresh_000": {
+      "x_nonlocal": 0.9927291666666667,
+      "param_minus_plangen_longrange": -0.02636861512155244,
+      "scramble_longrange_delta": 0.0004912480441007005,
+      "boundary_longrange_delta": -0.00047347820166390166
+    }
+  }
+}
