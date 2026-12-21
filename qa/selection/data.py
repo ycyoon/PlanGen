@@ -23,7 +23,7 @@ def panels(pop, entity):
     return prev, rows
 
 
-def aligned(rows, base, arch, seed, arm, legacy):
+def aligned(rows, base, arch, seed, arm, legacy, metric="f1"):
     by_key = {}
     for phase in ("development", "confirmation"):
         if arm == "constant" and not legacy and phase == "confirmation":
@@ -44,7 +44,7 @@ def aligned(rows, base, arch, seed, arm, legacy):
             continue
         rec = by_key.pop(row["key"])
         assert rec["index"] == row["index"]
-        out.append(primary_score(rec["answer"], row["aliases"])["f1"])
+        out.append(primary_score(rec["answer"], row["aliases"])[metric])
     assert not by_key
     return np.array(out)
 

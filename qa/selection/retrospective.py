@@ -1,5 +1,7 @@
 """Descriptive checks using observed answer scores. These rankings require gold answers."""
 
+import argparse
+
 import numpy as np
 from scipy.stats import spearmanr
 
@@ -8,17 +10,19 @@ from qa.core import RUN, save
 from .compare import compare
 
 
-def ranking_diagnostics(root):
+def ranking_diagnostics(root, predictions="predictions"):
     out = {}
     heldout = np.load(root / "inputs/features.npz")["roles"] == "confirmation"
     for arch in ("icae", "xrag"):
         data = np.load(root / "inputs" / f"{arch}.npz")
         d = data["document"][:, heldout]
         m = data["closed"][:, heldout]
-        n = np.load(root / "predictions" / arch / "scores.npz")["native_f1"]
+        n = np.load(root / predictions / arch / "scores.npz")["native_f1"]
         out[arch] = dict(
             original_vs_document=float(np.mean([spearmanr(a, a - n).statistic for a in d])),
-            matched_vs_document=float(np.mean([spearmanr(a, a - b).statistic for a, b in zip(d, m)])),
+            matched_vs_document=float(
+                np.mean([spearmanr(a, a - b).statistic for a, b in zip(d, m)])
+            ),
             positive=(d > m).sum(1).tolist(),
             nonnegative=(d >= m).sum(1).tolist(),
         )
@@ -56,8 +60,15 @@ def frozen(q, t):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--single", action="store_true")
+    single = parser.parse_args().single
     root = RUN / "selection"
-    save(root / "rank_diagnostics.json", ranking_diagnostics(root))
+    name = "single_predictions" if single else "predictions"
+    save(
+        root / ("single_rank_diagnostics.json" if single else "rank_diagnostics.json"),
+        ranking_diagnostics(root, name),
+    )
     qasper = np.load(RUN / "retrieval/qasper_rows.npz")
     trivia = np.load(RUN / "xrag/prompt_scores.npz")["scores"]
     save(root / "frozen_hindsight.json", frozen(qasper, trivia))

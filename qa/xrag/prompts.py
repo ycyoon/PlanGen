@@ -2,6 +2,7 @@ import numpy as np
 
 from qa.core import RUN, lines, read, save, sha
 
+from .native_scores import clean
 from .scoring import scores
 
 D = RUN / "xrag"
@@ -14,6 +15,8 @@ def main():
     modes = ["closed", "nonsense", "document"]
     metrics = ["match", "em", "f1", "length"]
     x = np.full((2, 3, n, 4), np.nan)
+    raw = x.copy()
+    padding = np.zeros((2, 3), int)
     eos = np.zeros((2, 3, n, 4))
     for a, style in enumerate(styles):
         folder = D / "jobs" / ("triviaqa_" + style)
@@ -27,7 +30,10 @@ def main():
             assert np.isnan(x[a, b, i, 0]) and panel[i]["key"] == r["key"]
             s = scores(r["answer"], panel[i]["aliases"])
             assert all(abs(r[k] - s[k]) < 1e-8 for k in metrics[:3])
-            x[a, b, i] = [s[k] for k in metrics[:3]] + [r["generated_token_count"]]
+            raw[a, b, i] = [s[k] for k in metrics[:3]] + [r["generated_token_count"]]
+            clean_scores = scores(clean(r["answer"]), panel[i]["aliases"])
+            x[a, b, i] = [clean_scores[k] for k in metrics[:3]] + [r["generated_token_count"]]
+            padding[a, b] += "<pad>" in r["answer"]
             if r["answer"].endswith("</s>"):
                 m = scores(r["answer"].removesuffix("</s>").strip(), panel[i]["aliases"])
                 eos[a, b, i] = [m[k] - s[k] for k in metrics[:3]] + [1.0]
@@ -64,13 +70,15 @@ def main():
         s: {c: x[a, b].mean(0).tolist() for b, c in enumerate(modes)} for a, s in enumerate(styles)
     }
     gaps = {k: r.mean(0).tolist() for k, r in contrasts.items()}
-    (x[1] - x[0]).mean(1)
 
-    np.savez_compressed(D / "prompt_scores.npz", scores=x, passages=inv)
+    np.savez_compressed(D / "prompt_scores.npz", scores=x, raw=raw, passages=inv)
     save(
         D / "prompt_effects.json",
         dict(
             metrics=metrics,
+            scoring="Strip decoded special tokens before scoring. Length counts raw retokenized output.",
+            raw=raw.mean(2).tolist(),
+            padding=padding.tolist(),
             absolute=absolute,
             delta=gaps,
             intervals=family,

@@ -5,7 +5,7 @@ import torch
 
 from qa.core import identity, model_dir, now, save
 
-CONDITIONS = ("document", "question", "swap1", "swap2", "swap3")
+CONDITIONS = ("closed", "document", "question", "swap1", "swap2", "swap3")
 
 
 def groups(count, shard, shards):
@@ -73,24 +73,29 @@ def evaluate(job, dest):
             samples = [
                 dict(question=panel[i]["question"], background=[panel[i]["passage"]]) for i in batch
             ]
-            prompts, _ = native.prepare_prompts(
-                None,
-                samples,
-                "open_qa",
-                tok,
-                n_shot=0,
-                use_rag=True,
-                retrieval_embed_length=1,
-                chat_format=native.create_prompt_with_mistral_chat_format,
-            )
-            padded = tok(prompts, padding="longest", return_tensors="pt")
+            formats = {}
+            for use in (False, True):
+                prompts, _ = native.prepare_prompts(
+                    None,
+                    samples,
+                    "open_qa",
+                    tok,
+                    n_shot=0,
+                    use_rag=use,
+                    retrieval_embed_length=int(use),
+                    chat_format=native.create_prompt_with_mistral_chat_format,
+                )
+                formats[use] = (prompts, tok(prompts, padding="longest", return_tensors="pt"))
             for condition in CONDITIONS:
+                prompts, padded = formats[condition != "closed"]
                 donors = [
-                    panel[i]["donors"][int(condition[-1]) - 1] if condition.startswith("swap") else i
+                    panel[i]["donors"][int(condition[-1]) - 1]
+                    if condition.startswith("swap")
+                    else i
                     for i in batch
                 ]
                 arm = "question" if condition == "question" else "document"
-                embeds = [[vectors[arm][i]] for i in donors]
+                embeds = None if condition == "closed" else [[vectors[arm][i]] for i in donors]
                 answers = native.llm_for_open_generation(
                     model, tok, prompts, embeds, batch_size=4, enable_progress_bar=False
                 )

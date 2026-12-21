@@ -43,6 +43,8 @@ Run evidence-based projector training before retrieval. The retrieval workflow e
 python -m qa.qasper.run evidence
 python -m qa.qasper.aggregate
 python -m qa.qasper.aggregate --check
+python -m qa.qasper.decoder train
+python -m qa.qasper.decoder summarize
 python -m qa.qasper.run retrieval
 python -m qa.retrieval.aggregate
 python -m qa.retrieval.aggregate --check
@@ -51,6 +53,8 @@ python -m qa.retrieval.bm25
 python -m qa.qasper.short
 python -m qa.qasper.short_analysis
 ```
+
+The decoder run uses the QASPER evidence cache. It fixes the encoder and projector, then adapts decoder LoRA weights separately with the correct passage vector, a vector from another paper, the question alone, or evidence text. The first two receive the correct evidence vector at evaluation. Each arm screens three rates over 128 updates, then fits ten orders over 512 updates. See `qasper_decoder/summary.json`.
 
 ## PopQA and paired fact changes
 
@@ -81,13 +85,19 @@ python -m qa.jobs native
 python -m qa.xrag.prompts
 python -m qa.jobs batch4
 python -m qa.xrag.likelihood.prepare
+python -m qa.xrag.native_scores
+python -m qa.xrag.factorial stage
+python -m qa.xrag.factorial run
+python -m qa.xrag.factorial_scores
 python -m qa.jobs likelihood
 python -m qa.xrag.likelihood.aggregate
 ```
 
+The prompt and donor summaries retain raw results alongside scores excluding special tokens. The joint stopping check runs on 512 deterministic questions per benchmark. It scores both the punctuation prefix and the EOS continuation of the same single-question trajectory. Batches of four use a separate generation call. Repeat `qa.xrag.factorial run` on separate GPUs sharing the output directory to divide blocks. Run `qa.xrag.factorial_scores` once all 48 blocks complete. See `stopping/cells.csv` for all 90 conditions. Replaying batch decoding with another software version can change outputs.
+
 ## EntityQuestions
 
-Run PopQA through evaluation first. The selection inputs combine the two datasets. Generation groups equal-length prompts and stops each answer separately. The default batch size is 64. BF16 decoding can vary with batch composition. Each inference receipt records single-question replays for eight controls.
+Run PopQA through evaluation first. Use the same absolute output directory for the reader runs and predictor fitting.
 
 ```bash
 python -m qa.selection.prepare
@@ -95,26 +105,29 @@ python -m qa.selection.features
 python -m qa.selection.reader xrag
 python -m qa.selection.reader icae
 python -m qa.selection.data
-base="$PLANGEN_QA/selection"
+python -m qa.selection.extra
+```
+
+The extra inputs pair the document reader's Match with the reference reader's Match. `selection/pageviews.json` contains the maximum October 2022 English Wikipedia page views among linked question entities, in the fixed evaluation order. Null denotes missing counts. The popularity rule prioritizes missing counts and then low counts, keeping input order for ties.
+
+Use the PyTorch 2.5.1 environment to generate the two unadapted answers independently for each question. Each architecture and shard can run on a different GPU.
+
+```bash
 for arch in xrag icae; do
-    n=2
-    if [ "$arch" = icae ]; then n=3; fi
-    for ((j=0; j<n; j++)); do
-        python -m qa.selection.infer "$base/inputs/questions.jsonl" "$base/jobs/${arch}_$j" "$arch" --shard "$j" --shards "$n" || exit 1
+    for j in $(seq 0 31); do
+        python -m qa.selection.single "$arch" "$j" || exit 1
     done
 done
 ```
 
-Use the PyTorch 2.11 environment for fitting. The paired comparison holds the actual fallback fixed while changing the score used to define training gains. The optional auxiliary-target comparison selects checkpoints under a timing constraint and depends on local hardware.
+Use the PyTorch 2.11 environment for the predictors. All labels are evaluated by the same answer F1 with the trained question-only fallback. The retrospective command also needs the QASPER and TriviaQA outputs.
 
 ```bash
-python -m qa.selection.fit xrag --shards 2
-python -m qa.selection.fit icae --shards 3
-python -m qa.selection.compare
-python -m qa.selection.details
-python -m qa.selection.auxiliary
+for arch in xrag icae; do
+    python -m qa.selection.fit "$arch" --single || exit 1
+done
+python -m qa.selection.policy
+python -m qa.selection.retrospective --single
 ```
 
-See `selection/RESULTS.json` for the paired intervals and `selection/details.json` for the questions unique to each ranking. Outputs are under `$PLANGEN_QA`.
-
-After completing the QASPER, xRAG and EntityQuestions workflows, run `python -m qa.selection.retrospective` to compare observed gain ranks with document scores and replay a half-budget allocation on the frozen readers. These diagnostics use known answers. Use `qa.selection.compare` for the held-out results from the learned predictors.
+See `selection/POLICY.json` for paired intervals, reference policies and selection overlap. Each `single_predictions` subdirectory contains the fitted weights, a score file, bootstrap draws and `curves.npz` with F1 at every passage count. `selection/frozen_hindsight.json` uses known answers. The optional `python -m qa.selection.auxiliary` comparison fits two output scores with and without a shared-vector target and depends on local timing.

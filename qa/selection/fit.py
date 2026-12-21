@@ -70,14 +70,58 @@ def fit(train_x, train_y, tune_x, tune_y, test_x, seed):
     return pred, weights, dict(selected=best, trials=trials)
 
 
-def run(base, arch, shards):
+def single_labels(base, arch, shards):
+    path = base / "inputs/questions.jsonl"
+    qs = list(lines(path))
+    counts = np.zeros(len(qs), dtype=int)
+    columns = ("unadapted", "short")
+    stats = {name: np.full((len(qs), 3), np.nan) for name in columns}
+    digests = []
+    script = sha(Path(__file__).with_name("single.py"))
+    for j in range(shards):
+        d = base / "single" / f"{arch}_{j:02d}"
+        info = read(d / "COMPLETED.json")
+        assert (info["code"], info["arch"], info["batch_size"], info["shard"], info["shards"]) == (
+            script,
+            arch,
+            1,
+            j,
+            shards,
+        )
+        assert info["source"] == sha(path) and info["rows"] == len(qs[j::shards])
+        assert info["answers"] == sha(d / "answers.jsonl")
+        digests.append(sha(d / "COMPLETED.json"))
+        for i, r in zip(range(j, len(qs), shards), lines(d / "answers.jsonl"), strict=True):
+            assert r["key"] == qs[i]["key"] and r["code"] == script
+            counts[i] += 1
+            for name in columns:
+                row = r[name]
+                res = primary_score(row["answer"], qs[i]["aliases"])
+                assert row["score"] == res and len(row["tokens"]) <= 64
+                stats[name][i] = [res["f1"], res["match"], len(row["tokens"])]
+    assert (counts == 1).all() and all(np.isfinite(a).all() for a in stats.values())
+    ref = read(base / "references.json")
+    assert ref["data"] == sha(base / "references.npz") and ref["inputs"] == sha(
+        base / "inputs/INPUTS.json"
+    )
+    y = np.load(base / "references.npz")[arch]
+    return (
+        stats,
+        y,
+        dict(receipts=digests, reference_sha256=sha(base / "references.json"), questions=len(qs)),
+    )
+
+
+def run(base, arch, shards, single=False):
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)
     for k, h in read(base / "inputs/INPUTS.json").items():
         assert sha(base / "inputs" / k) == h
     f = np.load(base / "inputs/features.npz")
     x = f["features"]
-    train, tune, test = [f["roles"] == role for role in ["router_train", "router_tune", "confirmation"]]
+    train, tune, test = [
+        f["roles"] == role for role in ["router_train", "router_tune", "confirmation"]
+    ]
     assert tuple(int(z.sum()) for z in (train, tune, test)) == (6379, 600, 4000)
     assert list(f["keys"]) == [r["key"] for r in lines(base / "inputs/questions.jsonl")]
     center = x[train].mean(0)
@@ -85,16 +129,31 @@ def run(base, arch, shards):
     scale[scale < 1e-5] = 1
     x = torch.tensor((x - center) / scale, dtype=torch.float32)
     data = np.load(base / "inputs" / (arch + ".npz"))
-    native, audit = unadapted(base, arch, shards)
-    out = base / "predictions" / arch
+    if single:
+        stats, doc_match, audit = single_labels(base, arch, shards)
+        native = stats["unadapted"][:, 0]
+    else:
+        native, replays = unadapted(base, arch, shards)
+        audit = dict(equal=sum(replays), total=len(replays))
+    out = base / ("single_predictions" if single else "predictions") / arch
     out.mkdir(exist_ok=True, parents=True)
     results = {}
     selections = {}
-    for method in ("unadapted", "closed", "constant"):
+    targets = {
+        "unadapted": data["document"] - native,
+        "closed": data["document"] - data["closed"],
+        "constant": data["document"] - data["constant"],
+    }
+    if single:
+        targets["short"] = data["document"] - stats["short"][:, 0]
+        targets["match"] = doc_match - stats["unadapted"][:, 1]
+        for label in stats:
+            results[label + "_scores"] = stats[label][test]
+        results["document_match"] = doc_match[:, test]
+    for method, target in targets.items():
         rankings = []
         for j, seed in enumerate(SEEDS):
-            ref = native if method == "unadapted" else data[method][j]
-            y = torch.tensor(data["document"][j] - ref, dtype=torch.float32)
+            y = torch.tensor(target[j], dtype=torch.float32)
             assert torch.isfinite(y[train | tune]).all()
             pred, params, choice = fit(x[train], y[train], x[tune], y[tune], x[test], seed)
             rankings.append(pred)
@@ -107,7 +166,7 @@ def run(base, arch, shards):
         out / "SELECTION.json",
         dict(
             choices=selections,
-            audit=dict(equal=sum(audit), total=len(audit)),
+            audit=audit,
             scores=sha(out / "scores.npz"),
             code=sha(Path(__file__)),
             torch=torch.__version__,
@@ -118,7 +177,8 @@ def run(base, arch, shards):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arch", choices=ARCHS)
-    p.add_argument("--shards", type=int, default=1)
+    p.add_argument("--shards", type=int)
+    p.add_argument("--single", action="store_true")
     p.add_argument("--base", type=Path, default=RUN / "selection")
     a = p.parse_args()
-    run(a.base, a.arch, a.shards)
+    run(a.base, a.arch, a.shards or (32 if a.single else 1), a.single)

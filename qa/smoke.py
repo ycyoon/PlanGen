@@ -10,6 +10,8 @@ from qa.core import ROOT, read
 from qa.popqa.bootstrap import interval
 from qa.popqa.metrics import primary_score
 from qa.selection.compare import at_cutoff, compare, reallocate
+from qa.selection.policy import paired
+from qa.xrag.native_scores import clean
 from qa.xrag.scoring import scores
 
 
@@ -56,6 +58,22 @@ def main():
         2000,
     )
     np.testing.assert_allclose(reps, [[20, 20]])
+    assert clean(" Paris</s><pad><pad>") == "Paris"
+    assert clean("Ber<pad>lin.") == "Berlin."
+    assert scores(clean("Tokyo</s>"), ["Tokyo"])["f1"] == 100
+    weights = np.array([[2, 1]])
+    draws = paired(
+        order,
+        np.array([0, 1, 1]),
+        np.repeat((d - c) * 100, 5, 0),
+        np.tile([0.0, 80.0], (5, 1)),
+        np.ones((1, 5)),
+        weights,
+        np.array([4]),
+        np.array([1000, 2000]),
+    )
+    np.testing.assert_allclose(draws[:, 1] - draws[:, 0], reps)
+    np.testing.assert_allclose(draws[:, -1], [[5, 10]])
     plan = read(ROOT / "qa/plans.json")
     assert [len(plan[stage]) for stage in ("C3", "F3", "T17")] == [37, 12, 23]
     print("QA_SMOKE_PASS")
