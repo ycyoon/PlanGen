@@ -10,7 +10,7 @@ from .metrics import primary_score
 OUT = RUN / "popqa"
 
 
-def summarize(arch, base=OUT, draws=20000):
+def collect(arch, base=OUT):
     split = read(base / "SPLIT.json")
     ids = read(base / "controls/ELIGIBLE_ROLES.json")["roles"]["confirmation"]
     groups = [split["rows"][str(i)]["group"] for i in ids]
@@ -43,6 +43,11 @@ def summarize(arch, base=OUT, draws=20000):
                 scores.setdefault(arm + "/" + mode, []).append([rows[i] for i in ids])
     arrays = {k: np.asarray(v) for k, v in scores.items()}
     assert all(a.shape == (len(spec["seeds"]), len(ids), 5) for a in arrays.values())
+    return arrays, groups
+
+
+def summarize(arch, base=OUT, draws=20000):
+    arrays, groups = collect(arch, base)
     labels = ["f1", "em", "match", "nll", "length"]
     means = {k: dict(zip(labels, a.mean((0, 1)).tolist())) for k, a in arrays.items()}
     matched = {}

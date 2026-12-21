@@ -65,11 +65,14 @@ for stage in prepare cache train evaluate; do
     python -m qa.popqa.run "$stage" || exit 1
 done
 python -m qa.popqa.analysis
+python -m qa.popqa.contrasts
 python -m qa.popqa.run facts
 python -m qa.facts.analysis
 python -m qa.jobs capacity
 python -m qa.jobs adapt
 ```
+
+Use `popqa/paired_f1.json` for the final F1 comparisons. The `reader` and `intervention` sections each adjust for six contrasts across two readers (12 per family). The reader family includes the full-text gap. All conditions share 20,000 paired draws of five seeds and question components. The four `retention_percent` intervals recompute the numerator and denominator together on each draw. The separate `qa.popqa.analysis` summaries adjust eight comparisons per architecture across F1 and NLL and serve a different purpose.
 
 ## Public xRAG
 
@@ -89,11 +92,16 @@ python -m qa.xrag.native_scores
 python -m qa.xrag.factorial stage
 python -m qa.xrag.factorial run
 python -m qa.xrag.factorial_scores
+python -m qa.xrag.stopping_intervals
 python -m qa.jobs likelihood
 python -m qa.xrag.likelihood.aggregate
 ```
 
 The prompt and donor summaries retain raw results alongside scores excluding special tokens. The joint stopping check runs on 512 deterministic questions per benchmark. It scores both the punctuation prefix and the EOS continuation of the same single-question trajectory. Batches of four use a separate generation call. Repeat `qa.xrag.factorial run` on separate GPUs sharing the output directory to divide blocks. Run `qa.xrag.factorial_scores` once all 48 blocks complete. See `stopping/cells.csv` for all 90 conditions. Replaying batch decoding with another software version can change outputs.
+
+See `stopping/MATCH_INTERVALS.json` for the paired Match differences. Components link questions through shared retrieval IDs and batches of four. Each of 50,000 draws uses the same components across inputs and both instructions. The 36 input gains and 12 differences between stopping rules have separate Bonferroni adjustments. A positive attenuation means the gain fell when generation continued beyond punctuation.
+
+The likelihood worker tokenizes the complete prompt, one space and the first stripped official alias together. It checks that the prompt is an unchanged prefix and that all ten inputs use identical answer IDs. Previously, separately encoding the answer could introduce an extra space token. Keep prior runs intact and use a fresh run directory for joint tokenization. In `likelihood/RESULTS.json`, `primary` gives four paired NLL contrasts, averaging datasets equally. In `position_contrasts`, the first-token and later-token contributions each use the total number of answer tokens as divisor. They sum to the primary contrast up to floating point error. Raw first-token NLL and later-token NLL on multi-token answers are also available.
 
 ## EntityQuestions
 

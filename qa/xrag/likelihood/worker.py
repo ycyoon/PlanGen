@@ -21,6 +21,15 @@ from .common import (
 )
 
 
+def joint_tokens(tok, prompt, answer):
+    """Score exactly the continuation after the real prompt, without EOS."""
+    prefix = tok(prompt).input_ids
+    joint = tok(prompt + " " + answer).input_ids
+    if joint[:len(prefix)] != prefix or len(joint) == len(prefix):
+        raise ValueError("The prompt must be an unchanged prefix with a nonempty answer.")
+    return prefix, joint[len(prefix):]
+
+
 def answer_losses(model, prompt_ids, answer_ids, vector=None):
     import torch
 
@@ -95,7 +104,7 @@ def run(name, preflight=False):
                 model_dtype=str(model.dtype),
                 attention_implementation=model.config._attn_implementation,
                 batch_size=1,
-                answer_selection="first nonempty official alias; one leading space",
+                answer_selection="first official alias, stripped; prompt + one space + alias tokenized together",
                 eos_scored=False,
                 source_sha256=source_hash,
                 input_sha256=sha(OUT / "INPUTS.json"),
@@ -115,6 +124,7 @@ def run(name, preflight=False):
                     assert row["key"] == mapped["key"] and mapped["index"] == i
                     sample = [dict(question=row["question"], background=[row["passage"]])]
                     prompts = {}
+                    suffix = {}
                     for compressed in (False, True):
                         pp, _ = native.prepare_prompts(
                             None,
@@ -126,10 +136,11 @@ def run(name, preflight=False):
                             retrieval_embed_length=int(compressed),
                             chat_format=native.create_prompt_with_mistral_chat_format,
                         )
-                        prompts[compressed] = tok(pp[0]).input_ids
-                    answer_ids = tok(
-                        " " + mapped["canonical_answer"], add_special_tokens=False
-                    ).input_ids
+                        prompts[compressed], suffix[compressed] = joint_tokens(
+                            tok, pp[0], mapped["canonical_answer"]
+                        )
+                    assert suffix[False] == suffix[True]
+                    answer_ids = suffix[False]
                     assert answer_ids and model.xrag_token_id not in answer_ids
                     for condition in CONDITIONS:
                         donor = i
