@@ -1,8 +1,8 @@
 # PlanGen
 
-PlanGen generates synthetic stories and tests how compressed memory affects
-next-token prediction. It compares a model that uses memory with one that
-sees only recent text.
+PlanGen tests how compressed text affects next-token prediction and question
+answering. For retrieval, reader training, scoring and question selection, see
+the [QA setup and commands](qa/README.md).
 
 ## Quick start
 

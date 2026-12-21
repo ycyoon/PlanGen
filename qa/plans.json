@@ -1,0 +1,387 @@
+{
+  "C3": {
+    "C3_prepare": {
+      "task": "prepare"
+    },
+    "C3_encode_triviaqa_0": {
+      "task": "encode",
+      "dataset": "triviaqa",
+      "shard": 0
+    },
+    "C3_encode_triviaqa_1": {
+      "task": "encode",
+      "dataset": "triviaqa",
+      "shard": 1
+    },
+    "C3_encode_triviaqa_2": {
+      "task": "encode",
+      "dataset": "triviaqa",
+      "shard": 2
+    },
+    "C3_encode_triviaqa_3": {
+      "task": "encode",
+      "dataset": "triviaqa",
+      "shard": 3
+    },
+    "C3_eval_triviaqa_0": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 0
+    },
+    "C3_eval_triviaqa_1": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 1
+    },
+    "C3_eval_triviaqa_2": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 2
+    },
+    "C3_eval_triviaqa_3": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 3
+    },
+    "C3_eval_triviaqa_4": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 4
+    },
+    "C3_eval_triviaqa_5": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 5
+    },
+    "C3_eval_triviaqa_6": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 6
+    },
+    "C3_eval_triviaqa_7": {
+      "task": "evaluate",
+      "dataset": "triviaqa",
+      "shard": 7
+    },
+    "C3_encode_nq_open_0": {
+      "task": "encode",
+      "dataset": "nq_open",
+      "shard": 0
+    },
+    "C3_encode_nq_open_1": {
+      "task": "encode",
+      "dataset": "nq_open",
+      "shard": 1
+    },
+    "C3_encode_nq_open_2": {
+      "task": "encode",
+      "dataset": "nq_open",
+      "shard": 2
+    },
+    "C3_encode_nq_open_3": {
+      "task": "encode",
+      "dataset": "nq_open",
+      "shard": 3
+    },
+    "C3_eval_nq_open_0": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 0
+    },
+    "C3_eval_nq_open_1": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 1
+    },
+    "C3_eval_nq_open_2": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 2
+    },
+    "C3_eval_nq_open_3": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 3
+    },
+    "C3_eval_nq_open_4": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 4
+    },
+    "C3_eval_nq_open_5": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 5
+    },
+    "C3_eval_nq_open_6": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 6
+    },
+    "C3_eval_nq_open_7": {
+      "task": "evaluate",
+      "dataset": "nq_open",
+      "shard": 7
+    },
+    "C3_encode_webqa_0": {
+      "task": "encode",
+      "dataset": "webqa",
+      "shard": 0
+    },
+    "C3_encode_webqa_1": {
+      "task": "encode",
+      "dataset": "webqa",
+      "shard": 1
+    },
+    "C3_encode_webqa_2": {
+      "task": "encode",
+      "dataset": "webqa",
+      "shard": 2
+    },
+    "C3_encode_webqa_3": {
+      "task": "encode",
+      "dataset": "webqa",
+      "shard": 3
+    },
+    "C3_eval_webqa_0": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 0
+    },
+    "C3_eval_webqa_1": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 1
+    },
+    "C3_eval_webqa_2": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 2
+    },
+    "C3_eval_webqa_3": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 3
+    },
+    "C3_eval_webqa_4": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 4
+    },
+    "C3_eval_webqa_5": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 5
+    },
+    "C3_eval_webqa_6": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 6
+    },
+    "C3_eval_webqa_7": {
+      "task": "evaluate",
+      "dataset": "webqa",
+      "shard": 7
+    }
+  },
+  "F3": {
+    "F_prepare": {
+      "task": "prepare"
+    },
+    "F3_screen_fixed_donor_0": {
+      "task": "fit",
+      "arm": "fixed_donor",
+      "seed": 112600,
+      "lr": 1e-05,
+      "steps": 256
+    },
+    "F3_screen_fixed_donor_1": {
+      "task": "fit",
+      "arm": "fixed_donor",
+      "seed": 112600,
+      "lr": 5e-05,
+      "steps": 256
+    },
+    "F3_screen_fixed_donor_2": {
+      "task": "fit",
+      "arm": "fixed_donor",
+      "seed": 112600,
+      "lr": 0.0002,
+      "steps": 256
+    },
+    "F3_screen_gaussian_0": {
+      "task": "fit",
+      "arm": "gaussian",
+      "seed": 112600,
+      "lr": 1e-05,
+      "steps": 256
+    },
+    "F3_screen_gaussian_1": {
+      "task": "fit",
+      "arm": "gaussian",
+      "seed": 112600,
+      "lr": 5e-05,
+      "steps": 256
+    },
+    "F3_screen_gaussian_2": {
+      "task": "fit",
+      "arm": "gaussian",
+      "seed": 112600,
+      "lr": 0.0002,
+      "steps": 256
+    },
+    "F3_select": {
+      "task": "select"
+    },
+    "F3_final_fixed_donor_112601": {
+      "task": "fit",
+      "arm": "fixed_donor",
+      "seed": 112601,
+      "steps": 4096
+    },
+    "F3_final_fixed_donor_112601_eval": {
+      "task": "evaluate",
+      "arm": "fixed_donor",
+      "seed": 112601,
+      "fit": "F3_final_fixed_donor_112601"
+    },
+    "F3_final_gaussian_112601": {
+      "task": "fit",
+      "arm": "gaussian",
+      "seed": 112601,
+      "steps": 4096
+    },
+    "F3_final_gaussian_112601_eval": {
+      "task": "evaluate",
+      "arm": "gaussian",
+      "seed": 112601,
+      "fit": "F3_final_gaussian_112601"
+    }
+  },
+  "T17": {
+    "T17_prepare": {
+      "task": "prepare"
+    },
+    "T17_encode_0": {
+      "task": "encode",
+      "shard": 0
+    },
+    "T17_encode_1": {
+      "task": "encode",
+      "shard": 1
+    },
+    "T17_encode_2": {
+      "task": "encode",
+      "shard": 2
+    },
+    "T17_encode_3": {
+      "task": "encode",
+      "shard": 3
+    },
+    "T17_constant": {
+      "task": "constant"
+    },
+    "T17_screen_document_0": {
+      "task": "fit",
+      "arm": "document",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 1e-05
+    },
+    "T17_screen_document_1": {
+      "task": "fit",
+      "arm": "document",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 5e-05
+    },
+    "T17_screen_document_2": {
+      "task": "fit",
+      "arm": "document",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 0.0002
+    },
+    "T17_screen_constant_0": {
+      "task": "fit",
+      "arm": "constant",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 1e-05
+    },
+    "T17_screen_constant_1": {
+      "task": "fit",
+      "arm": "constant",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 5e-05
+    },
+    "T17_screen_constant_2": {
+      "task": "fit",
+      "arm": "constant",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 0.0002
+    },
+    "T17_screen_closed_0": {
+      "task": "fit",
+      "arm": "closed",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 1e-05
+    },
+    "T17_screen_closed_1": {
+      "task": "fit",
+      "arm": "closed",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 5e-05
+    },
+    "T17_screen_closed_2": {
+      "task": "fit",
+      "arm": "closed",
+      "seed": 112600,
+      "steps": 256,
+      "lr": 0.0002
+    },
+    "T17_select": {
+      "task": "select"
+    },
+    "T17_final_document": {
+      "task": "fit",
+      "arm": "document",
+      "seed": 112601,
+      "steps": 4096
+    },
+    "T17_final_document_eval": {
+      "task": "evaluate",
+      "arm": "document",
+      "fit": "T17_final_document"
+    },
+    "T17_final_constant": {
+      "task": "fit",
+      "arm": "constant",
+      "seed": 112601,
+      "steps": 4096
+    },
+    "T17_final_constant_eval": {
+      "task": "evaluate",
+      "arm": "constant",
+      "fit": "T17_final_constant"
+    },
+    "T17_final_closed": {
+      "task": "fit",
+      "arm": "closed",
+      "seed": 112601,
+      "steps": 4096
+    },
+    "T17_final_closed_eval": {
+      "task": "evaluate",
+      "arm": "closed",
+      "fit": "T17_final_closed"
+    },
+    "T17_analysis": {
+      "task": "analyze"
+    }
+  }
+}

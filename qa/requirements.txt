@@ -1,0 +1,15 @@
+transformers==4.48.2
+peft==0.14.0
+tokenizers==0.21.4
+accelerate>=1.2,<2
+safetensors>=0.5
+sentencepiece>=0.2
+protobuf>=4
+datasets>=2.19,<4
+pandas>=2.1
+numpy>=1.26,<2.3
+scipy>=1.13
+scikit-learn>=1.4
+regex
+numba>=0.61
+tqdm
