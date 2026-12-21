@@ -116,3 +116,5 @@ python -m qa.selection.auxiliary
 ```
 
 See `selection/RESULTS.json` for the paired intervals and `selection/details.json` for the questions unique to each ranking. Outputs are under `$PLANGEN_QA`.
+
+After completing the QASPER, xRAG and EntityQuestions workflows, run `python -m qa.selection.retrospective` to compare observed gain ranks with document scores and replay a half-budget allocation on the frozen readers. These diagnostics use known answers. Use `qa.selection.compare` for the held-out results from the learned predictors.
