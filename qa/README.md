@@ -56,6 +56,18 @@ python -m qa.qasper.short_analysis
 
 The decoder run uses the QASPER evidence cache. It fixes the encoder and projector, then adapts decoder LoRA weights separately with the correct passage vector, a vector from another paper, the question alone, or evidence text. The first two receive the correct evidence vector at evaluation. Each arm screens three rates over 128 updates, then fits ten orders over 512 updates. See `qasper_decoder/summary.json`.
 
+To compare learning-rate selection by validation loss and generated answer F1, run the following after the QASPER stages above. Use PyTorch 2.5.1. The expanded screen selects a second rate for each input. Both sets of fits use the same data order within each seed. Checkpoint selection within each fit uses validation loss. The F1 rule selects a single rate per input by averaging over all 667 development questions and ten seeds, breaking ties in favor of the smaller rate. The test command reuses identical fits across rules.
+
+```bash
+for stage in screen fit development select test; do
+    python -m qa.qasper.matched "$stage" || exit 1
+done
+python -m qa.qasper.matched_analysis expanded
+python -m qa.qasper.matched_analysis f1
+```
+
+The two summaries in `qasper_matched/{expanded,f1}_results.json` include both prompt styles, evidence strata, simultaneous intervals and retrospective assignments. Use `qasper_matched/SELECTED.json` to inspect the per-input choices.
+
 ## PopQA and paired fact changes
 
 The cache stage encodes inputs for xRAG and ICAE. Training fits the reader adapters with a separate learning-rate search for each input condition. The final commands evaluate the paired bulletins, train the fixed-donor and Gaussian controls, and adapt readers to the bulletin task.
@@ -73,6 +85,18 @@ python -m qa.jobs adapt
 ```
 
 Use `popqa/paired_f1.json` for the final F1 comparisons. The `reader` and `intervention` sections each adjust for six contrasts across two readers (12 per family). The reader family includes the full-text gap. All conditions share 20,000 paired draws of five seeds and question components. The four `retention_percent` intervals recompute the numerator and denominator together on each draw. The separate `qa.popqa.analysis` summaries adjust eight comparisons per architecture across F1 and NLL and serve a different purpose.
+
+Run the following after the PopQA and bulletin runs. The subgroup analysis checks for answer aliases in the input and estimates paired gains separately for questions with and without a match. The cross-question run queries both people in both bulletin versions. It also evaluates short bulletins and the first PopQA passage (up to 180 tokens) with the existing xRAG readers. Keep the same output path so the cache and checkpoint references resolve.
+
+```bash
+python -m qa.popqa.subgroups
+for stage in prepare encode evaluate; do
+    python -m qa.facts.cross "$stage" || exit 1
+done
+python -m qa.facts.cross_analysis
+```
+
+See `alias_coverage.json` and `cross/summary.json` for the results.
 
 ## Public xRAG
 

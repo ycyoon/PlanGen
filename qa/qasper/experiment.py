@@ -350,7 +350,11 @@ def execute(job, dest, status):
     )
     lr = job["lr"] if stage == "screen" else read(OUT / "SELECTION.json")["selected"][arm]["lr"]
     budget = job["updates"]
-    steps = [0, 32, 64, 128] if stage == "screen" else [0, 128, 256, 384, 512]
+    steps = (
+        job.get("screen_steps", [0, 32, 64, 128])
+        if stage == "screen"
+        else [0, 128, 256, 384, 512]
+    )
     save(
         dest / "CONFIG.json",
         dict(
